@@ -1,0 +1,22 @@
+spring:
+  # 数据库配置，改成你自己mysql账号密码
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/herb_shop?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  # thymeleaf页面缓存关闭，改页面不用重启
+  thymeleaf:
+    cache: false
+
+# mybatis-plus配置（如果你选了mybatis-plus）
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.herb.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    spring:
+      security:
+        user:
+          name: admin
+          password: 123456

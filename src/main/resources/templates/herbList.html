@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>中药商品列表</title>
+    <style>
+        .container{width:900px;margin:20px auto;}
+        .item{border:1px solid #ccc;padding:15px;margin:10px 0;border-radius:6px;}
+        .item a{text-decoration:none;color:#2c5c38;font-size:18px;font-weight:bold;}
+        .price{color:#d63031;font-size:16px;margin:5px 0;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>中药药材列表</h2>
+    <div th:each="h : ${herbList}" class="item">
+        <a th:href="@{/herb/detail(id=${h.id})}" th:text="${h.herbName}"></a>
+        <div class="price">价格：<span th:text="${h.price}"></span> 元</div>
+        <div>库存：<span th:text="${h.stock}"></span></div>
+        <span th:text="${#strings.abbreviate(h.description,40)}"></span>
+    </div>
+    <br>
+    <a th:href="@{/user/toLogin}">返回登录</a>
+</div>
+</body>
+</html>
