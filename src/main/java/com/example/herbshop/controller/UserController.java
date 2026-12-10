@@ -5,8 +5,18 @@ import com.example.herbshop.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
+<<<<<<< HEAD
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+=======
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+>>>>>>> ed8cd209bd6d96962219eeff0bb0b9a40e51787e
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/user")
@@ -25,7 +35,6 @@ public class UserController {
         return "register";
     }
 
-    // 获取验证码：去掉11位长度校验，适配你数据库7位手机号
     @ResponseBody
     @PostMapping("/getCode")
     public String getCode(String phone, HttpSession session){
@@ -36,37 +45,46 @@ public class UserController {
         return "success";
     }
 
-    // ==========这里加try-catch捕获密码校验异常！==========
     @PostMapping("/register")
-    public String register(User user, Model model){
+    public String register(User user, Map<String,Object> map){
         try {
             boolean ok = userService.register(user);
             if(ok){
-                model.addAttribute("msg","注册成功，请登录");
+                map.put("msg","注册成功，请登录");
                 return "login";
             }else{
-                model.addAttribute("msg","注册失败");
+                map.put("msg","注册失败");
                 return "register";
             }
         }catch (Exception e){
-            // 密码强度报错、重复用户名等异常都会走到这里，返回注册页提示
-            model.addAttribute("msg", e.getMessage());
+            map.put("msg", e.getMessage());
             return "register";
         }
     }
 
+    @ResponseBody
     @PostMapping("/login")
-    public String login(String username, String password, String code, Model model, HttpSession session){
+    public Map<String,Object> login(String username, String password, String code, HttpSession session){
+        Map<String,Object> result = new HashMap<>();
         try {
-            User loginUser = userService.login(username, password, String.valueOf(code), session);
+            // 空参数 → 500
+            if (username == null || username.isBlank() || password == null || password.isBlank()) {
+                result.put("code", 500);
+                result.put("msg", "账号或密码不能为空");
+                return result;
+            }
+            User loginUser = userService.login(username, password, code, session);
             session.setAttribute("loginUser", loginUser);
-            // 登录成功跳中药列表
-            return "redirect:/herb/list";
-        }catch (Exception e){
-            model.addAttribute("msg", e.getMessage());
-            model.addAttribute("username", username);
-            return "login";
+            // 成功 → 200
+            result.put("code", 200);
+            result.put("msg", "登录成功");
+            result.put("data", loginUser);
+        } catch (Exception e) {
+            // 校验失败、账号不存在 → 404
+            result.put("code", 404);
+            result.put("msg", e.getMessage());
         }
+        return result;
     }
     @GetMapping("/{id}")
     @ResponseBody
