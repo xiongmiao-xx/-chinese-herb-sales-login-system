@@ -10,6 +10,7 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import java.util.Random;
 
 @Service
@@ -69,5 +70,16 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         int code = 100000 + new Random().nextInt(900000);
         System.out.println("【手机号：" + phone + "】模拟短信验证码：" + code);
         session.setAttribute("smsCode:" + phone, String.valueOf(code));
+    }
+
+    @Override
+    public User getUserById(Long id) {
+        return getById(id);
+    }
+    @Override
+    public User getUserByUsername(String username) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername, username);
+        return getOne(wrapper);
     }
 }
