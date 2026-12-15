@@ -1,6 +1,4 @@
 package com.example.herbshop.entity;
-
-
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
@@ -19,6 +17,8 @@ public class Herb {
     private Integer stock;
     // 功效、描述
     private String description;
+    // 新增状态
+    private Integer status;
 
     public Integer getId() {
         return id;
@@ -36,14 +36,6 @@ public class Herb {
         this.herbName = herbName;
     }
 
-    public Integer getStock() {
-        return stock;
-    }
-
-    public void setStock(Integer stock) {
-        this.stock = stock;
-    }
-
     public BigDecimal getPrice() {
         return price;
     }
@@ -52,11 +44,27 @@ public class Herb {
         this.price = price;
     }
 
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
     public String getDescription() {
         return description;
     }
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
     }
 }

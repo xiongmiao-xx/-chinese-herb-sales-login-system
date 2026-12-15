@@ -5,16 +5,10 @@ import com.example.herbshop.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
-<<<<<<< HEAD
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-=======
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
->>>>>>> ed8cd209bd6d96962219eeff0bb0b9a40e51787e
-
+import java.util.HashMap;
+import java.util.Map;
 import java.util.HashMap;
 import java.util.Map;
 
