@@ -15,6 +15,16 @@ public class User {
     private Integer pwdErrorCount;
     private Integer isLocked;
 
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    private Integer status;
+
     public Integer getId() {
         return id;
     }

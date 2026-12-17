@@ -7,10 +7,8 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Map;
+
+import java.util.*;
 
 @Controller
 @RequestMapping("/user")
@@ -90,5 +88,15 @@ public class UserController {
     @ResponseBody
     public User getUserByUsername(@RequestParam("username") String username){
         return userService.getUserByUsername(username);
+    }
+    @PutMapping("/batchStatus")
+    @ResponseBody
+    public String batchStatus(@RequestParam List<Long> ids,
+                              @RequestParam Integer status) {
+        if (!List.of(0,1).contains(status)) {
+            return "状态非法";
+        }
+        boolean success = userService.batchUpdateStatus(ids, status);
+        return success ? "操作成功" : "操作失败";
     }
 }
